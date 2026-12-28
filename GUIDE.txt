@@ -1,0 +1,64 @@
+HANDCUFFS AND CUSTODY - Skyrim Special Edition / Anniversary Edition (PC)
+
+STATUS: first build. File structure and scripts were checked, but it has not
+been run in the game. Test on a spare save first.
+
+INSTALL
+Install the zip with Vortex or Mod Organizer 2, or copy the contents into
+Skyrim's Data folder. Enable HandcuffsAndCustody.esp. It is a light plugin.
+SKSE64 is recommended: it is needed to put the prisoner's name on the satchel.
+Without it the satchel reads "Captive's Possessions".
+
+RULES
+- Humanoids at 10% health or less are subdued: kneeling, out of combat, 10% speed.
+- They regain 1% health a second and get back up at 40%.
+- Cuff chance = 100 minus their health percent. A failure breaks the cuffs.
+- Unarmed people can be cuffed at any health, 100% of the time.
+- Everything a captive carries goes into a satchel beside them.
+- Cuffing an innocent adds a 1000 bounty in their hold.
+- Guards buy bandits and Forsworn. They order you to free innocents, and
+  attack if you refuse.
+- Khajiit caravan traders and guards buy anyone, innocent or not, for 25 gold
+  each. They refuse essential characters. Innocents sold this way are gone for good.
+- Children, followers, summons and essential characters are never subdued.
+
+CONTROLS
+- Subdued person: activate (E) to use handcuffs.
+- Unarmed person: draw your weapon or fists, then activate and pick Handcuff.
+- Arrest (lesser power): cuffs whoever is under your crosshair.
+- Prisoner: activate to release them.
+- Guard: activate and pick Hand Over Prisoners.
+- Khajiit caravan member: activate and pick Sell Prisoners.
+- You start with 5 handcuffs. Forge: 1 iron ingot + 1 leather strips = 3.
+- Nearly every shopkeeper sells them, usually 4 to 8 at a time, restocked about
+  every two days.
+- You can hold 8 prisoners at once.
+
+SETTINGS (console: set <name> to <value>)
+HEI_SubdueThreshold 0.10          health fraction that subdues
+HEI_RecoverPercent 0.40           health fraction where they recover
+HEI_RegenPerSecond 1              percent per second
+HEI_InnocentBounty 1000
+HEI_RewardBase 50                 gold per prisoner
+HEI_RewardPerLevel 10             extra gold per prisoner level
+HEI_CaravanPrice 25               gold per person sold to a Khajiit caravan
+HEI_ShopStockMax 8                most handcuffs a shop stocks; 0 = no new stock
+HEI_SpellsCountAsWeapons 0        1 = mages in combat only count as unarmed
+                                  when low on magicka
+HEI_CompleteBountiesOnHandover 1  handed-over prisoners silently count as dead,
+                                  so "kill the bandit leader" quests complete
+
+CHANGING THINGS IN xEDIT
+- Satchel look: CONT HEI_PossessionsSatchel uses a small chest model. Copy the
+  Model of any vanilla satchel over it. Then change SetScale(0.35) in
+  HEI_Main.psc to 1.0 and recompile.
+- Who guards buy: add factions to the form list HEI_WantedFactions.
+- Shops from other mods: add their merchant container to HEI_MerchantChests.
+- Custom crawl animation: set PoseStart / PoseEnd on HEI_SubduedEffect.
+
+UPDATING
+If a save already ran an earlier build of this mod, use a save from before it
+was installed. Old saves may not pick up the new settings.
+
+UNINSTALL
+Release all prisoners first. Removing script mods mid-save is never fully clean.

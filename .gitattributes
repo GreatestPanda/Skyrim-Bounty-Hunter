@@ -1,0 +1,4 @@
+*.sh text eol=lf
+*.esp binary
+*.pex binary
+*.zip binary
