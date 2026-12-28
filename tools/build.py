@@ -3,7 +3,7 @@ P=S.pack
 MASTER=b'Skyrim.esm\0'
 O=lambda n:0x03000000|n     # own forms: index 3, after Skyrim, Dawnguard, Dragonborn
 ID={k:O(0x800+i) for i,k in enumerate('''Main Scan SubduedFaction PrisonerFaction PrisonerCount Threshold RecoverPercent RegenPerSecond
-InnocentBounty RewardBase RewardPerLevel SpellsCount KillOnHandover Cuffs Recipe SubdueMGEF SubdueAbility PowerMGEF Power Perk Wanted Message Satchel SlowMGEF Hold Package CaravanPrice ShopStock ShopScan MerchantChests CaravanChests ShopStockMax'''.split())}
+InnocentBounty RewardBase RewardPerLevel SpellsCount KillOnHandover Cuffs Recipe SubdueMGEF SubdueAbility PowerMGEF Power Perk Wanted Message Satchel SlowMGEF Hold Package CaravanPrice ShopStock ShopScan MerchantChests CaravanChests ShopStockMax CaravanPerLevel CaravanNamedMult'''.split())}
 z=lambda s:s.encode()+b'\0'
 def sub(t,d=b''): assert len(d)<65536; return t.encode()+P('<H',len(d))+d
 def rec(t,i,*subs,fl=0):
@@ -35,6 +35,8 @@ add('GLOB',glob('InnocentBounty','HEI_InnocentBounty',1000))
 add('GLOB',glob('RewardBase','HEI_RewardBase',50))
 add('GLOB',glob('RewardPerLevel','HEI_RewardPerLevel',10))
 add('GLOB',glob('CaravanPrice','HEI_CaravanPrice',25))
+add('GLOB',glob('CaravanPerLevel','HEI_CaravanPerLevel',5))
+add('GLOB',glob('CaravanNamedMult','HEI_CaravanNamedMult',2))
 add('GLOB',glob('ShopStockMax','HEI_ShopStockMax',8))
 add('GLOB',glob('SpellsCount','HEI_SpellsCountAsWeapons',0))
 add('GLOB',glob('KillOnHandover','HEI_CompleteBountiesOnHandover',1))
@@ -84,7 +86,7 @@ add('PERK',rec('PERK',ID['Perk'],sub('EDID',z('HEI_ArrestPerk')),vmad('HEI_Arres
 # ---- quests
 mp=dict(PlayerRef=PLAYER,Cuffs=ID['Cuffs'],WristCuffs=0x10E039,Gold=0xF,ArrestPerk=ID['Perk'],ArrestPower=ID['Power'],SubdueAbility=ID['SubdueAbility'],
  SubduedFaction=ID['SubduedFaction'],PrisonerFaction=ID['PrisonerFaction'],ScanQuest=ID['Scan'],PrisonerCount=ID['PrisonerCount'],InnocentBounty=ID['InnocentBounty'],
- RewardBase=ID['RewardBase'],RewardPerLevel=ID['RewardPerLevel'],SpellsCountAsWeapons=ID['SpellsCount'],KillOnHandover=ID['KillOnHandover'],CaravanPrice=ID['CaravanPrice'],
+ RewardBase=ID['RewardBase'],RewardPerLevel=ID['RewardPerLevel'],SpellsCountAsWeapons=ID['SpellsCount'],KillOnHandover=ID['KillOnHandover'],CaravanPrice=ID['CaravanPrice'],CaravanPerLevel=ID['CaravanPerLevel'],CaravanNamedMult=ID['CaravanNamedMult'],
  WantedFactions=ID['Wanted'],ChallengeMessage=ID['Message'],SatchelContainer=ID['Satchel'])
 qex=P('<bHHH',2,0,0,0)  # no fragments, no file name, no alias scripts
 add('QUST',rec('QUST',ID['Main'],sub('EDID',z('HEI_MainQuest')),vmad('HEI_Main',mp,qex),sub('FULL',z('Handcuffs and Custody')),sub('DNAM',P('<HBBII',0x111,0,0,0,0)),sub('NEXT'),sub('ANAM',P('<I',0))))

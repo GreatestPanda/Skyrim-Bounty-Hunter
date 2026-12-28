@@ -18,6 +18,8 @@ GlobalVariable Property RewardPerLevel Auto
 GlobalVariable Property SpellsCountAsWeapons Auto
 GlobalVariable Property KillOnHandover Auto
 GlobalVariable Property CaravanPrice Auto
+GlobalVariable Property CaravanPerLevel Auto
+GlobalVariable Property CaravanNamedMult Auto
 FormList Property WantedFactions Auto
 Message Property ChallengeMessage Auto
 Container Property SatchelContainer Auto
@@ -352,7 +354,17 @@ Function SellWanted(Actor akGuard)
 	EndIf
 EndFunction
 
-; The Khajiit caravans ask no questions: anyone, bounty or not, for a flat price.
+; What a caravan pays for one person: a base price, more for each level,
+; and a multiple for unique, named characters.
+int Function CaravanValue(Actor akTarget)
+	float value = CaravanPrice.GetValue() + akTarget.GetLevel() * CaravanPerLevel.GetValue()
+	If akTarget.GetActorBase().IsUnique()
+		value *= CaravanNamedMult.GetValue()
+	EndIf
+	Return value as int
+EndFunction
+
+; The Khajiit caravans ask no questions: anyone, bounty or not.
 ; Essential characters are refused, because removing them would break quests.
 Function SellToCaravan(Actor akTrader)
 	If Busy || !SetupDone || !akTrader || akTrader.IsDead()
@@ -361,6 +373,7 @@ Function SellToCaravan(Actor akTrader)
 	Busy = true
 	int sold = 0
 	int refused = 0
+	int payment = 0
 	int i = 0
 	While i < 8
 		Actor p = Prisoners[i]
@@ -368,18 +381,18 @@ Function SellToCaravan(Actor akTrader)
 			If p.IsEssential()
 				refused += 1
 			Else
+				payment += CaravanValue(p)
 				Jail(i)
 				sold += 1
 			EndIf
 		EndIf
 		i += 1
 	EndWhile
-	int payment = sold * (CaravanPrice.GetValue() as int)
 	If payment > 0
 		PlayerRef.AddItem(Gold, payment)
 	EndIf
 	If sold > 0
-		Debug.Notification("Prisoners sold to the caravan: " + sold)
+		Debug.Notification("Prisoners sold to the caravan: " + sold + ", for " + payment + " gold")
 	EndIf
 	If refused > 0
 		Debug.Notification("Too well known for the caravan to take: " + refused)

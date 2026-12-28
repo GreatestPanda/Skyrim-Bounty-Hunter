@@ -38,3 +38,4 @@ Function SetPlayerResistingArrest() native
 Function SetAlert(bool abAlerted = true) native
 bool Function HasLOS(ObjectReference akOther) native
 Function ModActorValue(string asValueName, float afAmount) native
+ActorBase Function GetActorBase() native

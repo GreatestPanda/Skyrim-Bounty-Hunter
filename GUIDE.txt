@@ -18,8 +18,8 @@ RULES
 - Cuffing an innocent adds a 1000 bounty in their hold.
 - Guards buy bandits and Forsworn. They order you to free innocents, and
   attack if you refuse.
-- Khajiit caravan traders and guards buy anyone, innocent or not, for 25 gold
-  each. They refuse essential characters. Innocents sold this way are gone for good.
+- Khajiit caravan traders and guards buy anyone, innocent or not, for 25
+  gold plus 5 per level. Unique, named people fetch double. They refuse essential characters. Innocents sold this way are gone for good.
 - Children, followers, summons and essential characters are never subdued.
 
 CONTROLS
@@ -41,7 +41,9 @@ HEI_RegenPerSecond 1              percent per second
 HEI_InnocentBounty 1000
 HEI_RewardBase 50                 gold per prisoner
 HEI_RewardPerLevel 10             extra gold per prisoner level
-HEI_CaravanPrice 25               gold per person sold to a Khajiit caravan
+HEI_CaravanPrice 25               Khajiit caravans: base gold per person
+HEI_CaravanPerLevel 5             extra gold per level of the person sold
+HEI_CaravanNamedMult 2            price multiplier for unique, named people
 HEI_ShopStockMax 8                most handcuffs a shop stocks; 0 = no new stock
 HEI_SpellsCountAsWeapons 0        1 = mages in combat only count as unarmed
                                   when low on magicka
